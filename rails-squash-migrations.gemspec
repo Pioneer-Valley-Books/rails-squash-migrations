@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = 'rails-squash-migrations'
-  spec.version = '1.0.0'
+  spec.version = '1.0.1'
   spec.licenses = ['MIT']
   spec.summary = 'Squash Rails migrations'
   spec.authors = ['Pioneer Valley Books']

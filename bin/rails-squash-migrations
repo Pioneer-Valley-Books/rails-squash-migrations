@@ -4,6 +4,7 @@
 require 'active_record'
 require 'tempfile'
 require 'open3'
+require 'shellwords'
 
 begin
   require 'strong_migrations'
@@ -34,7 +35,8 @@ SCHEMA_DEFINE_RE = /
 /x
 FORCE_CASCADE_RE = /\A(.*), force: :cascade(.*)\z/
 
-ref = ARGV.first || 'refs/heads/main'
+ref = ARGV.first
+ref = 'refs/heads/main' if ref.nil? || ref.empty?
 
 out = subprocess('git', 'ls-files', '--', MIGRATIONS_DIR)
 out.lines(chomp: true).to_a.sort
